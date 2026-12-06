@@ -23,10 +23,6 @@ class SongMetadata(BaseModel):
 st.title("🎵 Billboard Top 1 Predictor AI")
 st.write("Descubre si tu canción favorita tiene el potencial para entrar en los primeros puestos de la lista Billboard usando Inteligencia Artificial.")
 
-# Sidebar para el manejo seguro de credenciales
-st.sidebar.header("⚙️ Configuración")
-gemini_key = st.sidebar.text_input("Introduce tu GEMINI_API_KEY:", type="password")
-
 # Formulario principal
 with st.form("song_form"):
     st.subheader("🔍 Datos de la Canción")
@@ -35,15 +31,13 @@ with st.form("song_form"):
     submitted = st.form_submit_button("Analizar y Predecir")
 
 if submitted:
-    if not gemini_key:
-        st.error("⚠️ Por favor, introduce tu GEMINI_API_KEY en el panel lateral izquierdo.")
-    elif not titulo or not artista:
+    if not titulo or not artista:
         st.warning("⚠️ Por favor, completa el título de la canción y el artista.")
     else:
         try:
             with st.spinner("🤖 Gemini está analizando e investigando la información de la canción..."):
                 # Inicializar el cliente de GenAI de Google
-                client = genai.Client(api_key=gemini_key)
+                client = genai.Client(api_key=st.secrets["GEMINI_API_KEY"])
                 
                 prompt = f"""
                 Analyze the song '{titulo}' by '{artista}'. 
